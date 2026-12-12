@@ -118,5 +118,17 @@ $('khatmaDays')?.addEventListener('input',renderKhatma);
 function enableReminder(){if(!('Notification' in window)){toast('المتصفح لا يدعم الإشعارات');return}Notification.requestPermission().then(permission=>{if(permission!=='granted'){toast('لم يتم السماح بالإشعارات');return}localStorage.setItem('wird_reminder_time',$('reminderTime').value);toast('تم تفعيل التذكير ما دام الموقع مفتوحًا');scheduleReminder()})}
 let reminderTimer=null;function scheduleReminder(){if(reminderTimer)clearInterval(reminderTimer);let t=localStorage.getItem('wird_reminder_time');if(!t)return;reminderTimer=setInterval(()=>{let d=new Date(),now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),key='wird_reminded_'+localDateKey();if(now===t&&localStorage.getItem(key)!=='1'){new Notification('وِرد | WIRD',{body:'حان وقت وِردك اليومي… دقائق مع القرآن تصنع فرقًا.'});localStorage.setItem(key,'1')}},30000)}
 if(state.user)init();else $('loginScreen').style.display='grid';
+// تسجيل Service Worker لتفعيل خصائص التطبيق والعمل دون اتصال
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Wird/sw.js")
+      .then(registration => {
+        console.log("WIRD PWA is ready:", registration.scope);
+      })
+      .catch(error => {
+        console.error("WIRD Service Worker Error:", error);
+      });
+  });
+}
 </script>
 </body></html>
