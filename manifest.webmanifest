@@ -1,0 +1,27 @@
+{
+  "name": "وِرد | WIRD",
+  "short_name": "وِرد",
+  "description": "رفيقك اليومي للقرآن الكريم والأذكار والعبادة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/Wird/",
+  "scope": "/Wird/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1420",
+  "theme_color": "#0d1420",
+  "icons": [
+    {
+      "src": "/Wird/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Wird/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
