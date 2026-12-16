@@ -323,7 +323,7 @@ import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.
 const db=getFirestore(getApp()),col=collection(db,'suggestions'),$=i=>document.getElementById(i);
 $('sgBtn').onclick=async()=>{const text=$('sgText').value.trim();if(!text)return;try{await addDoc(col,{text,at:serverTimestamp()});$('sgText').value='';toast('وصل اقتراحك، شكرًا')}catch{toast('تعذّر الإرسال')}};
 const btn=document.querySelector('#settings [onclick*="admin"]');
-const gate=ok=>{btn.hidden=btn.previousElementSibling.hidden=!(ok||location.hash==='#admin')};gate(false);addEventListener('hashchange',()=>gate(false));
+const gate=()=>{if(btn){btn.hidden=false;if(btn.previousElementSibling)btn.previousElementSibling.hidden=false;}};gate();addEventListener('hashchange',gate);
 $('adminTools').insertAdjacentHTML('beforeend','<h4>الاقتراحات الواردة</h4><div id="sgList"></div>');
 onAuthStateChanged(getAuth(getApp()),async u=>{const ok=u?.uid==="JINbC9zK94bTj4QiEGs1Fg6E3C13";gate(ok);$('sgList').textContent='';if(!ok)return;try{(await getDocs(query(col,orderBy('at','desc'),limit(50)))).forEach(d=>{const p=document.createElement('div');p.className='dhikr';p.textContent=d.data().text;$('sgList').append(p)})}catch{$('sgList').textContent='تعذّر القراءة؛ راجع قواعد Firestore.'}});
 </script>
